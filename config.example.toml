@@ -1,0 +1,63 @@
+# Home Assistant PC Companion Configuration
+# Copy this file to config.toml (next to the executable or in %APPDATA%\ha-pc-companion\config\config.toml)
+
+[mqtt]
+# IP address or hostname of your Home Assistant / Mosquitto broker
+host = "homeassistant.local"
+port = 1883
+# Leave empty if your broker allows anonymous connections (most Mosquitto HA setups require a user)
+username = ""
+password = ""
+discovery_prefix = "homeassistant"
+base_topic = "ha_pc_companion"
+
+[device]
+# Friendly name shown in Home Assistant (defaults to your Windows computer name if omitted)
+# name = "My Windows PC"
+# Unique slug used in MQTT topics (lowercase letters, numbers, underscores; defaults to sanitized hostname)
+# node_id = "my_windows_pc"
+
+[home_assistant]
+# Optional: used to download relative camera snapshot URLs like "/api/camera_proxy/camera.front_door"
+# url = "http://homeassistant.local:8123"
+# token = "your_long_lived_access_token"
+
+[dashboard]
+# Built-in native WebView2 dashboard window (left-click the tray icon to instant-toggle)
+url = "http://homeassistant.local:8123"
+open_on_startup = false
+width = 1440
+height = 920
+# Seconds after hiding the window before WebView2 runs TrySuspend to reclaim RAM (0 = disable)
+suspend_after_secs = 5
+
+# Optional: custom Quick Views shown in the tray right-click menu
+# [[dashboard.links]]
+# name = "Home"
+# url = "http://homeassistant.local:8123/lovelace/0"
+#
+# [[dashboard.links]]
+# name = "Energy"
+# url = "http://homeassistant.local:8123/energy"
+#
+# [[dashboard.links]]
+# name = "HA Settings"
+# url = "http://homeassistant.local:8123/config/dashboard"
+
+[polling]
+# How often to publish telemetry updates (in seconds)
+interval_secs = 10
+# Seconds of no keyboard/mouse input before the "Active" binary sensor turns OFF
+idle_threshold_secs = 300
+
+[commands]
+# Lock, Sleep, Hibernate, Display Off/Wake, Media controls, and Mute are enabled by default.
+# Set to true to also expose Restart, Shutdown, and Sign Out buttons in Home Assistant.
+allow_shutdown = false
+
+# Optional: Define custom buttons exposed to Home Assistant.
+# [[custom_commands]]
+# name = "Launch Steam Big Picture"
+# program = "cmd"
+# args = ["/C", "start", "steam://open/bigpicture"]
+# icon = "mdi:steam"

@@ -1,0 +1,57 @@
+[package]
+name = "ha-pc-companion"
+version = "0.4.0"
+edition = "2021"
+description = "Lightweight Windows companion app for Home Assistant using MQTT Auto-Discovery"
+
+[dependencies]
+anyhow = "1.0"
+directories = "5.0"
+nvml-wrapper = "0.10"
+png = "0.17"
+rumqttc = "0.24"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+sysinfo = "0.33"
+tao = "0.30"
+tokio = { version = "1.43", features = ["full"] }
+toml = "0.8"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt"] }
+tray-icon = "0.19"
+ureq = "2.12"
+webview2-com = "0.33"
+winreg = "0.52"
+windows-core = "0.58"
+winrt-notification = "0.5"
+wry = "0.47"
+
+[build-dependencies]
+png = "0.17"
+winresource = "0.1"
+
+[dependencies.windows]
+version = "0.58"
+features = [
+    "Win32_Devices_FunctionDiscovery",
+    "Win32_Foundation",
+    "Win32_Media_Audio",
+    "Win32_Media_Audio_Endpoints",
+    "Win32_System_Com",
+    "Win32_System_Com_StructuredStorage",
+    "Win32_System_Variant",
+    "Win32_UI_Shell_PropertiesSystem",
+    "Win32_System_Power",
+    "Win32_System_Shutdown",
+    "Win32_System_StationsAndDesktops",
+    "Win32_System_SystemInformation",
+    "Win32_System_Threading",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_UI_WindowsAndMessaging",
+]
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+strip = true

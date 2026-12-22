@@ -1,0 +1,17 @@
+# Rust build outputs
+/target/
+**/*.rs.bk
+*.pdb
+
+# Local configuration & secrets (commit config.example.toml instead)
+config.toml
+.env
+.env.*
+
+# Logs & OS/IDE files
+*.log
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
